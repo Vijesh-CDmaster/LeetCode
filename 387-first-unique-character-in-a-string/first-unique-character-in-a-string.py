@@ -1,12 +1,16 @@
 class Solution(object):
     def firstUniqChar(self, s):
-        count = {}
-
-        for ch in s:
-            count[ch] = count.get(ch, 0) + 1
-
+        """
+        :type s: str
+        :rtype: int
+        """
+        uni={}
         for i in range(len(s)):
-            if count[s[i]] == 1:
-                return i
-
+            if s[i] not in uni:
+                uni[s[i]]=1
+            else:
+                uni[s[i]]+=1
+        for j in range(len(s)):
+            if uni[s[j]] == 1:
+                return j
         return -1
